@@ -1,4 +1,4 @@
-# Inference Economics — v0 prototype
+# ModelDance: cost per completed task, not cost per token (v0 prototype)
 
 > Startup request #13 from *My 2027 Requests for Startups*: **"Inference Economics as Infrastructure."**
 > When enterprises run thousands of always-on agents, the metric that matters is no longer cost per token,
