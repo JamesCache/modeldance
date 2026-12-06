@@ -1,0 +1,1890 @@
+{
+  "meta": {
+    "n_tasks": 12000,
+    "seed": 42,
+    "simulated": true,
+    "note": "SIMULATED workload and success outcomes. Token list prices are sourced from provider pricing pages (see catalog) except items marked estimate; latency, energy, success rates, verifier recall and human-fallback costs are assumptions."
+  },
+  "summary": {
+    "baseline": "always_frontier",
+    "policies": {
+      "always_frontier": {
+        "tasks": 12000,
+        "completed": 11723,
+        "success_rate": 0.9769166666666667,
+        "silent_failures": 108,
+        "human_fallbacks": 169,
+        "requests": 12447,
+        "requests_per_task": 1.03725,
+        "inference_cost_usd": 673.084624,
+        "cost_per_completed_task": 0.057415731809263834,
+        "fully_loaded_cost_usd": 5879.834624,
+        "fully_loaded_cost_per_task": 0.4899862186666667,
+        "p50_latency_ms": 9225.88706599938,
+        "p95_latency_ms": 62539.09548915631,
+        "sla_attainment": 0.7864166666666667,
+        "deferred_tasks": 0,
+        "energy_kwh": 25.83473,
+        "energy_wh_per_completed": 2.203764394779493,
+        "savings_vs_baseline_pct": 0.0,
+        "daily_savings_usd": 0.0,
+        "fully_loaded_savings_pct": 0.0,
+        "energy_savings_pct": 0.0
+      },
+      "always_cheapest": {
+        "tasks": 12000,
+        "completed": 10553,
+        "success_rate": 0.8794166666666666,
+        "silent_failures": 726,
+        "human_fallbacks": 721,
+        "requests": 15124,
+        "requests_per_task": 1.2603333333333333,
+        "inference_cost_usd": 27.255825,
+        "cost_per_completed_task": 0.0025827560883161186,
+        "fully_loaded_cost_usd": 30326.505825,
+        "fully_loaded_cost_per_task": 2.52720881875,
+        "p50_latency_ms": 3185.625051988155,
+        "p95_latency_ms": 35734.55494879266,
+        "sla_attainment": 0.9913333333333333,
+        "deferred_tasks": 0,
+        "energy_kwh": 3.1082369184027776,
+        "energy_wh_per_completed": 0.29453585884608907,
+        "savings_vs_baseline_pct": 0.9550165780888052,
+        "daily_savings_usd": 645.828799,
+        "fully_loaded_savings_pct": -4.15771407944279,
+        "energy_savings_pct": 0.8796876561743522
+      },
+      "static_cascade": {
+        "tasks": 12000,
+        "completed": 11501,
+        "success_rate": 0.9584166666666667,
+        "silent_failures": 485,
+        "human_fallbacks": 14,
+        "requests": 14376,
+        "requests_per_task": 1.198,
+        "inference_cost_usd": 82.74925035,
+        "cost_per_completed_task": 0.007194961338144509,
+        "fully_loaded_cost_usd": 8122.99925035,
+        "fully_loaded_cost_per_task": 0.6769166041958333,
+        "p50_latency_ms": 3367.518070810075,
+        "p95_latency_ms": 39201.20917398006,
+        "sla_attainment": 0.98225,
+        "deferred_tasks": 0,
+        "energy_kwh": 5.624216944444444,
+        "energy_wh_per_completed": 0.48901981953260104,
+        "savings_vs_baseline_pct": 0.8746865865605213,
+        "daily_savings_usd": 590.33537365,
+        "fully_loaded_savings_pct": -0.38150131250188024,
+        "energy_savings_pct": 0.7823001461813441
+      },
+      "outcome_aware": {
+        "tasks": 12000,
+        "completed": 11715,
+        "success_rate": 0.97625,
+        "silent_failures": 257,
+        "human_fallbacks": 28,
+        "requests": 13603,
+        "requests_per_task": 1.1335833333333334,
+        "inference_cost_usd": 101.4889055,
+        "cost_per_completed_task": 0.008663158813486983,
+        "fully_loaded_cost_usd": 5354.7389055,
+        "fully_loaded_cost_per_task": 0.446228242125,
+        "p50_latency_ms": 4082.9941865550936,
+        "p95_latency_ms": 36118.01559702102,
+        "sla_attainment": 0.9765,
+        "deferred_tasks": 0,
+        "energy_kwh": 6.498505685763889,
+        "energy_wh_per_completed": 0.5547166611834305,
+        "savings_vs_baseline_pct": 0.8491152417552359,
+        "daily_savings_usd": 571.5957185,
+        "fully_loaded_savings_pct": 0.08930450464655793,
+        "energy_savings_pct": 0.748458540663522
+      },
+      "outcome_aware+scheduler": {
+        "tasks": 12000,
+        "completed": 11716,
+        "success_rate": 0.9763333333333334,
+        "silent_failures": 256,
+        "human_fallbacks": 28,
+        "requests": 13598,
+        "requests_per_task": 1.1331666666666667,
+        "inference_cost_usd": 89.3884705,
+        "cost_per_completed_task": 0.007629606563673608,
+        "fully_loaded_cost_usd": 5324.6384705,
+        "fully_loaded_cost_per_task": 0.44371987254166667,
+        "p50_latency_ms": 3394.5397681498753,
+        "p95_latency_ms": 35308.3207928225,
+        "sla_attainment": 0.9741843971631206,
+        "deferred_tasks": 1425,
+        "energy_kwh": 6.913727213541667,
+        "energy_wh_per_completed": 0.5901098680045807,
+        "savings_vs_baseline_pct": 0.8671164448618489,
+        "daily_savings_usd": 583.6961534999999,
+        "fully_loaded_savings_pct": 0.09442377022541237,
+        "energy_savings_pct": 0.7323863182026029
+      }
+    },
+    "by_task_type": {
+      "contract_extraction": {
+        "always_frontier": {
+          "tasks": 2433,
+          "completed": 2384,
+          "success_rate": 0.9798602548294287,
+          "silent_failures": 16,
+          "human_fallbacks": 33,
+          "requests": 2527,
+          "requests_per_task": 1.038635429510892,
+          "inference_cost_usd": 137.67944,
+          "cost_per_completed_task": 0.057751442953020135,
+          "fully_loaded_cost_usd": 479.67944,
+          "fully_loaded_cost_per_task": 0.19715554459515003,
+          "p50_latency_ms": 16373.314783050519,
+          "p95_latency_ms": 36334.513461766925,
+          "sla_attainment": 0.6596794081381011,
+          "deferred_tasks": 0,
+          "energy_kwh": 5.647558055555556,
+          "energy_wh_per_completed": 2.3689421373974646,
+          "savings_vs_baseline_pct": 0.0
+        },
+        "always_cheapest": {
+          "tasks": 2433,
+          "completed": 2229,
+          "success_rate": 0.9161528976572133,
+          "silent_failures": 87,
+          "human_fallbacks": 117,
+          "requests": 3040,
+          "requests_per_task": 1.2494862309905466,
+          "inference_cost_usd": 4.4465946,
+          "cost_per_completed_task": 0.0019948831763122476,
+          "fully_loaded_cost_usd": 1489.4465946,
+          "fully_loaded_cost_per_task": 0.6121852012330457,
+          "p50_latency_ms": 5859.010812404376,
+          "p95_latency_ms": 16915.63781506599,
+          "sla_attainment": 0.969173859432799,
+          "deferred_tasks": 0,
+          "energy_kwh": 0.5960210763888889,
+          "energy_wh_per_completed": 0.26739393287971686,
+          "savings_vs_baseline_pct": 0.9654574314630536
+        },
+        "static_cascade": {
+          "tasks": 2433,
+          "completed": 2376,
+          "success_rate": 0.9765721331689272,
+          "silent_failures": 57,
+          "human_fallbacks": 0,
+          "requests": 2879,
+          "requests_per_task": 1.1833127825729552,
+          "inference_cost_usd": 9.36246365,
+          "cost_per_completed_task": 0.00394043082912458,
+          "fully_loaded_cost_usd": 522.36246365,
+          "fully_loaded_cost_per_task": 0.21469891642005753,
+          "p50_latency_ms": 5872.489125332313,
+          "p95_latency_ms": 18551.243859400867,
+          "sla_attainment": 0.9588984792437321,
+          "deferred_tasks": 0,
+          "energy_kwh": 0.8188611059027777,
+          "energy_wh_per_completed": 0.34463851258534417,
+          "savings_vs_baseline_pct": 0.9317691363602801
+        },
+        "outcome_aware": {
+          "tasks": 2433,
+          "completed": 2373,
+          "success_rate": 0.9753390875462392,
+          "silent_failures": 60,
+          "human_fallbacks": 0,
+          "requests": 2901,
+          "requests_per_task": 1.192355117139334,
+          "inference_cost_usd": 6.94473195,
+          "cost_per_completed_task": 0.0029265621365360305,
+          "fully_loaded_cost_usd": 546.94473195,
+          "fully_loaded_cost_per_task": 0.22480260252774353,
+          "p50_latency_ms": 5853.104558384336,
+          "p95_latency_ms": 16421.617350618013,
+          "sla_attainment": 0.9716399506781751,
+          "deferred_tasks": 0,
+          "energy_kwh": 0.6514657413194443,
+          "energy_wh_per_completed": 0.27453255007140515,
+          "savings_vs_baseline_pct": 0.9493248655463598
+        },
+        "outcome_aware+scheduler": {
+          "tasks": 2433,
+          "completed": 2373,
+          "success_rate": 0.9753390875462392,
+          "silent_failures": 60,
+          "human_fallbacks": 0,
+          "requests": 2901,
+          "requests_per_task": 1.192355117139334,
+          "inference_cost_usd": 6.94473195,
+          "cost_per_completed_task": 0.0029265621365360305,
+          "fully_loaded_cost_usd": 546.94473195,
+          "fully_loaded_cost_per_task": 0.22480260252774353,
+          "p50_latency_ms": 5853.104558384336,
+          "p95_latency_ms": 16421.617350618013,
+          "sla_attainment": 0.9716399506781751,
+          "deferred_tasks": 0,
+          "energy_kwh": 0.6514657413194443,
+          "energy_wh_per_completed": 0.27453255007140515,
+          "savings_vs_baseline_pct": 0.9493248655463598
+        }
+      },
+      "ticket_triage": {
+        "always_frontier": {
+          "tasks": 6031,
+          "completed": 5960,
+          "success_rate": 0.988227491294976,
+          "silent_failures": 51,
+          "human_fallbacks": 20,
+          "requests": 6120,
+          "requests_per_task": 1.0147570883767203,
+          "inference_cost_usd": 100.136488,
+          "cost_per_completed_task": 0.016801424161073827,
+          "fully_loaded_cost_usd": 244.88648799999999,
+          "fully_loaded_cost_per_task": 0.040604624108771345,
+          "p50_latency_ms": 4563.164846684053,
+          "p95_latency_ms": 9062.14464340567,
+          "sla_attainment": 0.7541037970485823,
+          "deferred_tasks": 0,
+          "energy_kwh": 2.1359369444444445,
+          "energy_wh_per_completed": 0.3583786819537659,
+          "savings_vs_baseline_pct": 0.0
+        },
+        "always_cheapest": {
+          "tasks": 6031,
+          "completed": 5732,
+          "success_rate": 0.9504228154534903,
+          "silent_failures": 245,
+          "human_fallbacks": 54,
+          "requests": 6546,
+          "requests_per_task": 1.0853921406068645,
+          "inference_cost_usd": 1.4709242,
+          "cost_per_completed_task": 0.00025661622470341943,
+          "fully_loaded_cost_usd": 633.7209242,
+          "fully_loaded_cost_per_task": 0.10507725488310396,
+          "p50_latency_ms": 1378.8686994877999,
+          "p95_latency_ms": 2964.3392639430763,
+          "sla_attainment": 0.9973470402918255,
+          "deferred_tasks": 0,
+          "energy_kwh": 0.20026575868055554,
+          "energy_wh_per_completed": 0.034938199351108784,
+          "savings_vs_baseline_pct": 0.9847265194757742
+        },
+        "static_cascade": {
+          "tasks": 6031,
+          "completed": 5858,
+          "success_rate": 0.9713148731553639,
+          "silent_failures": 173,
+          "human_fallbacks": 0,
+          "requests": 6439,
+          "requests_per_task": 1.067650472558448,
+          "inference_cost_usd": 2.17295435,
+          "cost_per_completed_task": 0.00037093792249914646,
+          "fully_loaded_cost_usd": 391.42295435,
+          "fully_loaded_cost_per_task": 0.06490183292157188,
+          "p50_latency_ms": 1378.8686994877999,
+          "p95_latency_ms": 3315.4360459582645,
+          "sla_attainment": 0.994859890565412,
+          "deferred_tasks": 0,
+          "energy_kwh": 0.23059542187499998,
+          "energy_wh_per_completed": 0.03936418946312734,
+          "savings_vs_baseline_pct": 0.9779222333212354
+        },
+        "outcome_aware": {
+          "tasks": 6031,
+          "completed": 5938,
+          "success_rate": 0.9845796716962361,
+          "silent_failures": 93,
+          "human_fallbacks": 0,
+          "requests": 6248,
+          "requests_per_task": 1.0359807660421156,
+          "inference_cost_usd": 11.21293125,
+          "cost_per_completed_task": 0.0018883346665543954,
+          "fully_loaded_cost_usd": 220.46293125,
+          "fully_loaded_cost_per_task": 0.03655495460951749,
+          "p50_latency_ms": 2333.6651197715355,
+          "p95_latency_ms": 4847.4564297191355,
+          "sla_attainment": 0.9709832531918422,
+          "deferred_tasks": 0,
+          "energy_kwh": 0.7087432083333333,
+          "energy_wh_per_completed": 0.1193572260581565,
+          "savings_vs_baseline_pct": 0.8876086545729046
+        },
+        "outcome_aware+scheduler": {
+          "tasks": 6031,
+          "completed": 5938,
+          "success_rate": 0.9845796716962361,
+          "silent_failures": 93,
+          "human_fallbacks": 0,
+          "requests": 6248,
+          "requests_per_task": 1.0359807660421156,
+          "inference_cost_usd": 11.21293125,
+          "cost_per_completed_task": 0.0018883346665543954,
+          "fully_loaded_cost_usd": 220.46293125,
+          "fully_loaded_cost_per_task": 0.03655495460951749,
+          "p50_latency_ms": 2333.6651197715355,
+          "p95_latency_ms": 4847.4564297191355,
+          "sla_attainment": 0.9709832531918422,
+          "deferred_tasks": 0,
+          "energy_kwh": 0.7087432083333333,
+          "energy_wh_per_completed": 0.1193572260581565,
+          "savings_vs_baseline_pct": 0.8876086545729046
+        }
+      },
+      "research_summary": {
+        "always_frontier": {
+          "tasks": 2381,
+          "completed": 2312,
+          "success_rate": 0.9710205795884083,
+          "silent_failures": 32,
+          "human_fallbacks": 37,
+          "requests": 2472,
+          "requests_per_task": 1.0382192356152877,
+          "inference_cost_usd": 284.82364,
+          "cost_per_completed_task": 0.12319361591695502,
+          "fully_loaded_cost_usd": 1304.82364,
+          "fully_loaded_cost_per_task": 0.54801496850063,
+          "p50_latency_ms": 30372.756603102902,
+          "p95_latency_ms": 65773.99700326183,
+          "sla_attainment": 0.9189416211675766,
+          "deferred_tasks": 0,
+          "energy_kwh": 11.483689722222222,
+          "energy_wh_per_completed": 4.96699382449058,
+          "savings_vs_baseline_pct": 0.0
+        },
+        "always_cheapest": {
+          "tasks": 2381,
+          "completed": 1918,
+          "success_rate": 0.8055438891222175,
+          "silent_failures": 321,
+          "human_fallbacks": 142,
+          "requests": 3193,
+          "requests_per_task": 1.3410331793364132,
+          "inference_cost_usd": 10.1180362,
+          "cost_per_completed_task": 0.005275305630865485,
+          "fully_loaded_cost_usd": 7492.1180362,
+          "fully_loaded_cost_per_task": 3.1466266426711464,
+          "p50_latency_ms": 11526.370557263948,
+          "p95_latency_ms": 33387.78414237863,
+          "sla_attainment": 0.9953800923981521,
+          "deferred_tasks": 0,
+          "energy_kwh": 1.2969596840277777,
+          "energy_wh_per_completed": 0.6762042148215733,
+          "savings_vs_baseline_pct": 0.9571787418398241
+        },
+        "static_cascade": {
+          "tasks": 2381,
+          "completed": 2173,
+          "success_rate": 0.9126417471650567,
+          "silent_failures": 207,
+          "human_fallbacks": 1,
+          "requests": 2995,
+          "requests_per_task": 1.2578748425031498,
+          "inference_cost_usd": 24.8768654,
+          "cost_per_completed_task": 0.011448166313851817,
+          "fully_loaded_cost_usd": 3762.8768654,
+          "fully_loaded_cost_per_task": 1.5803766759344813,
+          "p50_latency_ms": 11612.800781825013,
+          "p95_latency_ms": 37726.39784494674,
+          "sla_attainment": 0.9895002099958001,
+          "deferred_tasks": 0,
+          "energy_kwh": 1.9589216319444445,
+          "energy_wh_per_completed": 0.901482573375262,
+          "savings_vs_baseline_pct": 0.9070717566925786
+        },
+        "outcome_aware": {
+          "tasks": 2381,
+          "completed": 2313,
+          "success_rate": 0.9714405711885762,
+          "silent_failures": 68,
+          "human_fallbacks": 0,
+          "requests": 2609,
+          "requests_per_task": 1.0957580848383033,
+          "inference_cost_usd": 59.834967000000006,
+          "cost_per_completed_task": 0.02586898702983139,
+          "fully_loaded_cost_usd": 1283.834967,
+          "fully_loaded_cost_per_task": 0.5391999021419571,
+          "p50_latency_ms": 17004.657137617472,
+          "p95_latency_ms": 38344.38783947566,
+          "sla_attainment": 0.9932801343973121,
+          "deferred_tasks": 0,
+          "energy_kwh": 3.6806472361111107,
+          "energy_wh_per_completed": 1.591287175145314,
+          "savings_vs_baseline_pct": 0.7900135746703814
+        },
+        "outcome_aware+scheduler": {
+          "tasks": 2381,
+          "completed": 2314,
+          "success_rate": 0.9718605627887442,
+          "silent_failures": 67,
+          "human_fallbacks": 0,
+          "requests": 2604,
+          "requests_per_task": 1.0936581268374632,
+          "inference_cost_usd": 47.734532,
+          "cost_per_completed_task": 0.02062857908383751,
+          "fully_loaded_cost_usd": 1253.734532,
+          "fully_loaded_cost_per_task": 0.5265579722805543,
+          "p50_latency_ms": 17089.19935210734,
+          "p95_latency_ms": 38494.77808842304,
+          "sla_attainment": 0.9926778242677824,
+          "deferred_tasks": 1425,
+          "energy_kwh": 4.095868763888888,
+          "energy_wh_per_completed": 1.7700383595025448,
+          "savings_vs_baseline_pct": 0.8325515577224126
+        }
+      },
+      "code_fix": {
+        "always_frontier": {
+          "tasks": 1155,
+          "completed": 1067,
+          "success_rate": 0.9238095238095239,
+          "silent_failures": 9,
+          "human_fallbacks": 79,
+          "requests": 1328,
+          "requests_per_task": 1.1497835497835498,
+          "inference_cost_usd": 150.445056,
+          "cost_per_completed_task": 0.14099817806935333,
+          "fully_loaded_cost_usd": 3850.445056,
+          "fully_loaded_cost_per_task": 3.3337186632034634,
+          "p50_latency_ms": 51854.2533596559,
+          "p95_latency_ms": 120395.5684413988,
+          "sla_attainment": 0.9489177489177489,
+          "deferred_tasks": 0,
+          "energy_kwh": 6.567545277777778,
+          "energy_wh_per_completed": 6.155150213474956,
+          "savings_vs_baseline_pct": 0.0
+        },
+        "always_cheapest": {
+          "tasks": 1155,
+          "completed": 674,
+          "success_rate": 0.5835497835497836,
+          "silent_failures": 73,
+          "human_fallbacks": 408,
+          "requests": 2345,
+          "requests_per_task": 2.0303030303030303,
+          "inference_cost_usd": 11.220270000000001,
+          "cost_per_completed_task": 0.016647284866468843,
+          "fully_loaded_cost_usd": 20711.22027,
+          "fully_loaded_cost_per_task": 17.931792441558443,
+          "p50_latency_ms": 31326.706586149467,
+          "p95_latency_ms": 72705.42071683366,
+          "sla_attainment": 0.9982683982683983,
+          "deferred_tasks": 0,
+          "energy_kwh": 1.0149903993055553,
+          "energy_wh_per_completed": 1.505920473747115,
+          "savings_vs_baseline_pct": 0.8819326242763188
+        },
+        "static_cascade": {
+          "tasks": 1155,
+          "completed": 1094,
+          "success_rate": 0.9471861471861471,
+          "silent_failures": 48,
+          "human_fallbacks": 13,
+          "requests": 2063,
+          "requests_per_task": 1.786147186147186,
+          "inference_cost_usd": 46.336966950000004,
+          "cost_per_completed_task": 0.04235554565813529,
+          "fully_loaded_cost_usd": 3446.33696695,
+          "fully_loaded_cost_per_task": 2.9838415298268397,
+          "p50_latency_ms": 32972.52644351012,
+          "p95_latency_ms": 119783.27364691524,
+          "sla_attainment": 0.9506493506493506,
+          "deferred_tasks": 0,
+          "energy_kwh": 2.6158387847222224,
+          "energy_wh_per_completed": 2.3910774997460895,
+          "savings_vs_baseline_pct": 0.6996021775735166
+        },
+        "outcome_aware": {
+          "tasks": 1155,
+          "completed": 1091,
+          "success_rate": 0.9445887445887445,
+          "silent_failures": 36,
+          "human_fallbacks": 28,
+          "requests": 1845,
+          "requests_per_task": 1.5974025974025974,
+          "inference_cost_usd": 23.4962753,
+          "cost_per_completed_task": 0.021536457653528872,
+          "fully_loaded_cost_usd": 3303.4962753,
+          "fully_loaded_cost_per_task": 2.8601699353246754,
+          "p50_latency_ms": 28335.37893892146,
+          "p95_latency_ms": 94140.28482858503,
+          "sla_attainment": 0.9809523809523809,
+          "deferred_tasks": 0,
+          "energy_kwh": 1.4576495,
+          "energy_wh_per_completed": 1.3360673693858844,
+          "savings_vs_baseline_pct": 0.8472571919125391
+        },
+        "outcome_aware+scheduler": {
+          "tasks": 1155,
+          "completed": 1091,
+          "success_rate": 0.9445887445887445,
+          "silent_failures": 36,
+          "human_fallbacks": 28,
+          "requests": 1845,
+          "requests_per_task": 1.5974025974025974,
+          "inference_cost_usd": 23.4962753,
+          "cost_per_completed_task": 0.021536457653528872,
+          "fully_loaded_cost_usd": 3303.4962753,
+          "fully_loaded_cost_per_task": 2.8601699353246754,
+          "p50_latency_ms": 28335.37893892146,
+          "p95_latency_ms": 94140.28482858503,
+          "sla_attainment": 0.9809523809523809,
+          "deferred_tasks": 0,
+          "energy_kwh": 1.4576495,
+          "energy_wh_per_completed": 1.3360673693858844,
+          "savings_vs_baseline_pct": 0.8472571919125391
+        }
+      }
+    },
+    "model_mix": {
+      "always_frontier": {
+        "claude-opus-5.5": {
+          "requests": 3855,
+          "cost_usd": 288.12449600000014
+        },
+        "gpt-6.2-astra": {
+          "requests": 6120,
+          "cost_usd": 100.13648799999997
+        },
+        "gemini-4-carbon": {
+          "requests": 2472,
+          "cost_usd": 284.8236399999999
+        }
+      },
+      "always_cheapest": {
+        "gpt-6-luna": {
+          "requests": 15124,
+          "cost_usd": 27.255824999999795
+        }
+      },
+      "static_cascade": {
+        "gpt-6-luna": {
+          "requests": 12000,
+          "cost_usd": 17.97841859999998
+        },
+        "gemini-3.8-flash": {
+          "requests": 2077,
+          "cost_usd": 33.12775175000002
+        },
+        "claude-opus-5.5": {
+          "requests": 245,
+          "cost_usd": 26.51158000000001
+        },
+        "gemini-4-carbon": {
+          "requests": 43,
+          "cost_usd": 4.943384000000001
+        },
+        "gpt-6.2-astra": {
+          "requests": 11,
+          "cost_usd": 0.188116
+        }
+      },
+      "outcome_aware": {
+        "gpt-6-luna": {
+          "requests": 2433,
+          "cost_usd": 3.548518400000001
+        },
+        "gemini-3.8-flash": {
+          "requests": 8922,
+          "cost_usd": 73.05201424999967
+        },
+        "gpt-6.1-terra": {
+          "requests": 393,
+          "cost_usd": 11.59951400000001
+        },
+        "nemotron-3.5-super@together": {
+          "requests": 1576,
+          "cost_usd": 7.197478849999998
+        },
+        "claude-opus-5.5": {
+          "requests": 260,
+          "cost_usd": 4.366107999999997
+        },
+        "gemini-4-carbon": {
+          "requests": 15,
+          "cost_usd": 1.6556479999999998
+        },
+        "gpt-6.2-astra": {
+          "requests": 4,
+          "cost_usd": 0.06962399999999999
+        }
+      },
+      "outcome_aware+scheduler": {
+        "gpt-6-luna": {
+          "requests": 2433,
+          "cost_usd": 3.548518400000001
+        },
+        "gemini-3.8-flash": {
+          "requests": 8922,
+          "cost_usd": 57.638089250000114
+        },
+        "gemini-4-carbon": {
+          "requests": 138,
+          "cost_usd": 8.252163999999995
+        },
+        "nemotron-3.5-super@together": {
+          "requests": 1576,
+          "cost_usd": 7.197478849999998
+        },
+        "claude-opus-5.5": {
+          "requests": 260,
+          "cost_usd": 4.366107999999997
+        },
+        "gpt-6.2-astra": {
+          "requests": 10,
+          "cost_usd": 0.702392
+        },
+        "gpt-6.1-terra": {
+          "requests": 259,
+          "cost_usd": 7.683720000000001
+        }
+      }
+    },
+    "hourly_tokens": {
+      "always_frontier": [
+        1011991,
+        1019853,
+        873956,
+        1030839,
+        940376,
+        2242635,
+        2882127,
+        6025193,
+        8996485,
+        9134606,
+        9494421,
+        9201143,
+        8846326,
+        9177495,
+        9348713,
+        8026836,
+        6752439,
+        5393532,
+        3866872,
+        3256672,
+        1993653,
+        1817487,
+        943844,
+        970278
+      ],
+      "always_cheapest": [
+        1315478,
+        1472356,
+        1182920,
+        1394388,
+        1400587,
+        2984255,
+        3535486,
+        8575143,
+        11687595,
+        11805073,
+        13201727,
+        12327471,
+        11686861,
+        12646927,
+        12636910,
+        10959614,
+        9190822,
+        7307308,
+        5636502,
+        4313497,
+        2676520,
+        2479565,
+        1320839,
+        1280946
+      ],
+      "static_cascade": [
+        1198443,
+        1277442,
+        1027023,
+        1238113,
+        1211970,
+        2744255,
+        3395622,
+        7954288,
+        10946098,
+        11041789,
+        12079091,
+        11614705,
+        10916674,
+        11572743,
+        11781208,
+        10211812,
+        8565935,
+        6717939,
+        5165747,
+        4000458,
+        2455582,
+        2260952,
+        1255927,
+        1147413
+      ],
+      "outcome_aware": [
+        1079596,
+        1173738,
+        926059,
+        1244009,
+        1097744,
+        2578363,
+        3253344,
+        6935052,
+        10159810,
+        10341621,
+        10961712,
+        10627254,
+        10022642,
+        10358078,
+        10790373,
+        9429602,
+        7711066,
+        6071337,
+        4557723,
+        3669692,
+        2154157,
+        2051805,
+        1042433,
+        1116352
+      ],
+      "outcome_aware+scheduler": [
+        7625872,
+        6277416,
+        6246169,
+        6802369,
+        6757346,
+        7524467,
+        2315981,
+        4853772,
+        7009908,
+        7324957,
+        8224600,
+        7811800,
+        7076335,
+        7797890,
+        7926758,
+        7193476,
+        5645474,
+        4256219,
+        3410665,
+        2743365,
+        1543814,
+        1422460,
+        675416,
+        777266
+      ]
+    }
+  },
+  "plans": {
+    "always_frontier": {
+      "ticket_triage": {
+        "realtime": {
+          "task_type": "ticket_triage",
+          "steps": [
+            [
+              "gpt-6.2-astra",
+              1.0
+            ],
+            [
+              "gpt-6.2-astra",
+              0.6
+            ]
+          ],
+          "mode": "realtime",
+          "expected_cost": 0.015838679999999997,
+          "p_success": 0.988232,
+          "p_silent": 0.007730400000000008,
+          "p_human": 0.004037600000000003,
+          "p95_ms": 8051.590996605244,
+          "expected_energy_j": 1216.8,
+          "failure_cost": 0.02344980000000002,
+          "feasible": false,
+          "reason": "violates latency SLA, energy budget",
+          "cost_per_success": 0.01602728913858284,
+          "expected_total": 0.039288480000000015,
+          "label": "gpt-6.2-astra -> retry gpt-6.2-astra"
+        }
+      },
+      "contract_extraction": {
+        "realtime": {
+          "task_type": "contract_extraction",
+          "steps": [
+            [
+              "claude-opus-5.5",
+              1.0
+            ],
+            [
+              "claude-opus-5.5",
+              0.6
+            ]
+          ],
+          "mode": "realtime",
+          "expected_cost": 0.05421005,
+          "p_success": 0.9782065,
+          "p_silent": 0.006229350000000004,
+          "p_human": 0.015564150000000014,
+          "p95_ms": 29069.800425494435,
+          "expected_energy_j": 8011.85,
+          "failure_cost": 0.14944905000000014,
+          "feasible": false,
+          "reason": "violates latency SLA, energy budget",
+          "cost_per_success": 0.0554177977758275,
+          "expected_total": 0.20365910000000015,
+          "label": "claude-opus-5.5 -> retry claude-opus-5.5"
+        }
+      },
+      "code_fix": {
+        "realtime": {
+          "task_type": "code_fix",
+          "steps": [
+            [
+              "claude-opus-5.5",
+              1.0
+            ],
+            [
+              "claude-opus-5.5",
+              0.6
+            ]
+          ],
+          "mode": "realtime",
+          "expected_cost": 0.122364,
+          "p_success": 0.928628,
+          "p_silent": 0.01021860000000001,
+          "p_human": 0.061153400000000004,
+          "p95_ms": 168081.00401748618,
+          "expected_energy_j": 19261.0,
+          "failure_cost": 3.0592520000000007,
+          "feasible": false,
+          "reason": "violates latency SLA",
+          "cost_per_success": 0.13176858763681473,
+          "expected_total": 3.181616000000001,
+          "label": "claude-opus-5.5 -> retry claude-opus-5.5"
+        }
+      },
+      "research_summary": {
+        "realtime": {
+          "task_type": "research_summary",
+          "steps": [
+            [
+              "gemini-4-carbon",
+              1.0
+            ],
+            [
+              "gemini-4-carbon",
+              0.6
+            ]
+          ],
+          "mode": "realtime",
+          "expected_cost": 0.11443625,
+          "p_success": 0.971375,
+          "p_silent": 0.016531250000000015,
+          "p_human": 0.01209375000000001,
+          "p95_ms": 51704.79519506741,
+          "expected_energy_j": 16600.0,
+          "failure_cost": 0.4426875000000004,
+          "feasible": false,
+          "reason": "violates energy budget",
+          "cost_per_success": 0.11780851885214258,
+          "expected_total": 0.5571237500000004,
+          "label": "gemini-4-carbon -> retry gemini-4-carbon"
+        }
+      }
+    },
+    "always_cheapest": {
+      "ticket_triage": {
+        "realtime": {
+          "task_type": "ticket_triage",
+          "steps": [
+            [
+              "gpt-6-luna",
+              1.0
+            ],
+            [
+              "gpt-6-luna",
+              0.6
+            ],
+            [
+              "gpt-6-luna",
+              0.36
+            ]
+          ],
+          "mode": "realtime",
+          "expected_cost": 0.00023284960099999996,
+          "p_success": 0.95095701064,
+          "p_silent": 0.03961931680799999,
+          "p_human": 0.009423672551999994,
+          "p95_ms": 4381.755224700253,
+          "expected_energy_j": 113.717247,
+          "failure_cost": 0.10327897164599997,
+          "feasible": true,
+          "reason": "ok",
+          "cost_per_success": 0.00024485817801930994,
+          "expected_total": 0.10351182124699997,
+          "label": "gpt-6-luna -> retry gpt-6-luna -> retry gpt-6-luna"
+        }
+      },
+      "contract_extraction": {
+        "realtime": {
+          "task_type": "contract_extraction",
+          "steps": [
+            [
+              "gpt-6-luna",
+              1.0
+            ],
+            [
+              "gpt-6-luna",
+              0.6
+            ],
+            [
+              "gpt-6-luna",
+              0.36
+            ]
+          ],
+          "mode": "realtime",
+          "expected_cost": 0.0017699359999999997,
+          "p_success": 0.9106611200000001,
+          "p_silent": 0.03535788799999998,
+          "p_human": 0.053980992,
+          "p95_ms": 26536.237248651996,
+          "expected_energy_j": 851.7817,
+          "failure_cost": 0.6421069439999998,
+          "feasible": false,
+          "reason": "violates latency SLA, accuracy SLA",
+          "cost_per_success": 0.0019435725992123169,
+          "expected_total": 0.6438768799999998,
+          "label": "gpt-6-luna -> retry gpt-6-luna -> retry gpt-6-luna"
+        }
+      },
+      "code_fix": {
+        "realtime": {
+          "task_type": "code_fix",
+          "steps": [
+            [
+              "gpt-6-luna",
+              1.0
+            ],
+            [
+              "gpt-6-luna",
+              0.6
+            ],
+            [
+              "gpt-6-luna",
+              0.36
+            ]
+          ],
+          "mode": "realtime",
+          "expected_cost": 0.009214160999999998,
+          "p_success": 0.5960617599999999,
+          "p_silent": 0.06927391200000006,
+          "p_human": 0.33466432799999996,
+          "p95_ms": 78748.74109437931,
+          "expected_energy_j": 2947.54075,
+          "failure_cost": 17.54300784,
+          "feasible": false,
+          "reason": "violates accuracy SLA",
+          "cost_per_success": 0.015458399814140066,
+          "expected_total": 17.552222001,
+          "label": "gpt-6-luna -> retry gpt-6-luna -> retry gpt-6-luna"
+        }
+      },
+      "research_summary": {
+        "realtime": {
+          "task_type": "research_summary",
+          "steps": [
+            [
+              "gpt-6-luna",
+              1.0
+            ],
+            [
+              "gpt-6-luna",
+              0.6
+            ],
+            [
+              "gpt-6-luna",
+              0.36
+            ]
+          ],
+          "mode": "realtime",
+          "expected_cost": 0.004107008,
+          "p_success": 0.8040058880000001,
+          "p_silent": 0.13563852799999998,
+          "p_human": 0.06035558399999999,
+          "p95_ms": 48035.503538069126,
+          "expected_energy_j": 1885.184,
+          "failure_cost": 3.1657605119999994,
+          "feasible": false,
+          "reason": "violates accuracy SLA",
+          "cost_per_success": 0.005108181496302673,
+          "expected_total": 3.1698675199999995,
+          "label": "gpt-6-luna -> retry gpt-6-luna -> retry gpt-6-luna"
+        }
+      }
+    },
+    "static_cascade": {
+      "ticket_triage": {
+        "realtime": {
+          "task_type": "ticket_triage",
+          "steps": [
+            [
+              "gpt-6-luna",
+              1.0
+            ],
+            [
+              "gemini-3.8-flash",
+              1.0
+            ],
+            [
+              "gpt-6.2-astra",
+              1.0
+            ],
+            [
+              "gpt-6.2-astra",
+              0.6
+            ]
+          ],
+          "mode": "realtime",
+          "expected_cost": 0.00033982936046,
+          "p_success": 0.972126146404,
+          "p_silent": 0.027865840978799995,
+          "p_human": 8.01261720000001e-06,
+          "p95_ms": 5958.368085924176,
+          "expected_energy_j": 130.0947396,
+          "failure_cost": 0.06271016112809999,
+          "feasible": true,
+          "reason": "ok",
+          "cost_per_success": 0.0003495733158881341,
+          "expected_total": 0.06304999048855998,
+          "label": "gpt-6-luna -> gemini-3.8-flash -> gpt-6.2-astra -> retry gpt-6.2-astra"
+        }
+      },
+      "contract_extraction": {
+        "realtime": {
+          "task_type": "contract_extraction",
+          "steps": [
+            [
+              "gpt-6-luna",
+              1.0
+            ],
+            [
+              "gemini-3.8-flash",
+              1.0
+            ],
+            [
+              "claude-opus-5.5",
+              1.0
+            ],
+            [
+              "claude-opus-5.5",
+              0.6
+            ]
+          ],
+          "mode": "realtime",
+          "expected_cost": 0.003831652107499999,
+          "p_success": 0.978385208975,
+          "p_silent": 0.021425686602499987,
+          "p_human": 0.00018910442250000002,
+          "p95_ms": 23260.15857597891,
+          "expected_energy_j": 1186.8939775,
+          "failure_cost": 0.19396580595749985,
+          "feasible": false,
+          "reason": "violates latency SLA",
+          "cost_per_success": 0.003916302160285322,
+          "expected_total": 0.19779745806499985,
+          "label": "gpt-6-luna -> gemini-3.8-flash -> claude-opus-5.5 -> retry claude-opus-5.5"
+        }
+      },
+      "code_fix": {
+        "realtime": {
+          "task_type": "code_fix",
+          "steps": [
+            [
+              "gpt-6-luna",
+              1.0
+            ],
+            [
+              "gemini-3.8-flash",
+              1.0
+            ],
+            [
+              "claude-opus-5.5",
+              1.0
+            ],
+            [
+              "claude-opus-5.5",
+              0.6
+            ]
+          ],
+          "mode": "realtime",
+          "expected_cost": 0.036996781799999996,
+          "p_success": 0.9498556186,
+          "p_silent": 0.04021001157000004,
+          "p_human": 0.009934369830000001,
+          "p95_ms": 152551.497251019,
+          "expected_energy_j": 7523.44945,
+          "failure_cost": 2.8099754874000022,
+          "feasible": false,
+          "reason": "violates latency SLA",
+          "cost_per_success": 0.038949900464377796,
+          "expected_total": 2.8469722692000023,
+          "label": "gpt-6-luna -> gemini-3.8-flash -> claude-opus-5.5 -> retry claude-opus-5.5"
+        }
+      },
+      "research_summary": {
+        "realtime": {
+          "task_type": "research_summary",
+          "steps": [
+            [
+              "gpt-6-luna",
+              1.0
+            ],
+            [
+              "gemini-3.8-flash",
+              1.0
+            ],
+            [
+              "gemini-4-carbon",
+              1.0
+            ],
+            [
+              "gemini-4-carbon",
+              0.6
+            ]
+          ],
+          "mode": "realtime",
+          "expected_cost": 0.010337837749999999,
+          "p_success": 0.9128332250000001,
+          "p_silent": 0.08692731874999998,
+          "p_human": 0.00023945625000000015,
+          "p95_ms": 41892.85602680709,
+          "expected_energy_j": 2880.68,
+          "failure_cost": 1.5675652124999995,
+          "feasible": true,
+          "reason": "ok",
+          "cost_per_success": 0.011325001617902326,
+          "expected_total": 1.5779030502499996,
+          "label": "gpt-6-luna -> gemini-3.8-flash -> gemini-4-carbon -> retry gemini-4-carbon"
+        }
+      }
+    },
+    "outcome_aware": {
+      "ticket_triage": {
+        "realtime": {
+          "task_type": "ticket_triage",
+          "steps": [
+            [
+              "gemini-3.8-flash",
+              1.0
+            ],
+            [
+              "claude-opus-5.5",
+              1.0
+            ],
+            [
+              "gpt-6.2-astra",
+              1.0
+            ],
+            [
+              "gpt-6.2-astra",
+              0.6
+            ]
+          ],
+          "mode": "realtime",
+          "expected_cost": 0.00173930728682,
+          "p_success": 0.9862087154679999,
+          "p_silent": 0.013788613659600013,
+          "p_human": 2.6708724000000067e-06,
+          "p95_ms": 3767.4904735740492,
+          "expected_energy_j": 398.6049132,
+          "failure_cost": 0.031028387042700032,
+          "feasible": true,
+          "reason": "ok",
+          "cost_per_success": 0.0017636300100984418,
+          "expected_total": 0.03276769432952003,
+          "label": "gemini-3.8-flash -> claude-opus-5.5 -> gpt-6.2-astra -> retry gpt-6.2-astra"
+        }
+      },
+      "contract_extraction": {
+        "realtime": {
+          "task_type": "contract_extraction",
+          "steps": [
+            [
+              "gpt-6-luna",
+              1.0
+            ],
+            [
+              "nemotron-3.5-super@together",
+              1.0
+            ],
+            [
+              "claude-opus-5.5",
+              1.0
+            ],
+            [
+              "claude-opus-5.5",
+              0.6
+            ]
+          ],
+          "mode": "realtime",
+          "expected_cost": 0.002962483934,
+          "p_success": 0.97698572342,
+          "p_silent": 0.02266128165799999,
+          "p_human": 0.00035299492200000036,
+          "p95_ms": 19897.295066462913,
+          "expected_energy_j": 959.408758,
+          "failure_cost": 0.2060695044539999,
+          "feasible": true,
+          "reason": "ok",
+          "cost_per_success": 0.0030322694211227966,
+          "expected_total": 0.2090319883879999,
+          "label": "gpt-6-luna -> nemotron-3.5-super@together -> claude-opus-5.5 -> retry claude-opus-5.5"
+        }
+      },
+      "code_fix": {
+        "realtime": {
+          "task_type": "code_fix",
+          "steps": [
+            [
+              "nemotron-3.5-super@together",
+              1.0
+            ],
+            [
+              "gemini-3.8-flash",
+              1.0
+            ],
+            [
+              "gpt-6.1-terra",
+              1.0
+            ],
+            [
+              "gpt-6.1-terra",
+              0.6
+            ]
+          ],
+          "mode": "realtime",
+          "expected_cost": 0.01916355634375,
+          "p_success": 0.9491201987500001,
+          "p_silent": 0.03174704943750002,
+          "p_human": 0.019132751812500005,
+          "p95_ms": 117170.34517005889,
+          "expected_energy_j": 4253.7120562499995,
+          "failure_cost": 2.6701330387500013,
+          "feasible": true,
+          "reason": "ok",
+          "cost_per_success": 0.020190863463856925,
+          "expected_total": 2.6892965950937513,
+          "label": "nemotron-3.5-super@together -> gemini-3.8-flash -> gpt-6.1-terra -> retry gpt-6.1-terra"
+        }
+      },
+      "research_summary": {
+        "realtime": {
+          "task_type": "research_summary",
+          "steps": [
+            [
+              "gemini-3.8-flash",
+              1.0
+            ],
+            [
+              "gpt-6.1-terra",
+              1.0
+            ],
+            [
+              "gemini-4-carbon",
+              1.0
+            ],
+            [
+              "gemini-4-carbon",
+              0.6
+            ]
+          ],
+          "mode": "realtime",
+          "expected_cost": 0.023997381726562503,
+          "p_success": 0.97003642109375,
+          "p_silent": 0.029881265820312496,
+          "p_human": 8.231308593750005e-05,
+          "p95_ms": 51762.04302823476,
+          "expected_energy_j": 5308.983749999999,
+          "failure_cost": 0.5388505417968749,
+          "feasible": true,
+          "reason": "ok",
+          "cost_per_success": 0.02473863991571019,
+          "expected_total": 0.5628479235234374,
+          "label": "gemini-3.8-flash -> gpt-6.1-terra -> gemini-4-carbon -> retry gemini-4-carbon"
+        }
+      }
+    },
+    "outcome_aware+scheduler": {
+      "ticket_triage": {
+        "realtime": {
+          "task_type": "ticket_triage",
+          "steps": [
+            [
+              "gemini-3.8-flash",
+              1.0
+            ],
+            [
+              "claude-opus-5.5",
+              1.0
+            ],
+            [
+              "gpt-6.2-astra",
+              1.0
+            ],
+            [
+              "gpt-6.2-astra",
+              0.6
+            ]
+          ],
+          "mode": "realtime",
+          "expected_cost": 0.00173930728682,
+          "p_success": 0.9862087154679999,
+          "p_silent": 0.013788613659600013,
+          "p_human": 2.6708724000000067e-06,
+          "p95_ms": 3767.4904735740492,
+          "expected_energy_j": 398.6049132,
+          "failure_cost": 0.031028387042700032,
+          "feasible": true,
+          "reason": "ok",
+          "cost_per_success": 0.0017636300100984418,
+          "expected_total": 0.03276769432952003,
+          "label": "gemini-3.8-flash -> claude-opus-5.5 -> gpt-6.2-astra -> retry gpt-6.2-astra"
+        }
+      },
+      "contract_extraction": {
+        "realtime": {
+          "task_type": "contract_extraction",
+          "steps": [
+            [
+              "gpt-6-luna",
+              1.0
+            ],
+            [
+              "nemotron-3.5-super@together",
+              1.0
+            ],
+            [
+              "claude-opus-5.5",
+              1.0
+            ],
+            [
+              "claude-opus-5.5",
+              0.6
+            ]
+          ],
+          "mode": "realtime",
+          "expected_cost": 0.002962483934,
+          "p_success": 0.97698572342,
+          "p_silent": 0.02266128165799999,
+          "p_human": 0.00035299492200000036,
+          "p95_ms": 19897.295066462913,
+          "expected_energy_j": 959.408758,
+          "failure_cost": 0.2060695044539999,
+          "feasible": true,
+          "reason": "ok",
+          "cost_per_success": 0.0030322694211227966,
+          "expected_total": 0.2090319883879999,
+          "label": "gpt-6-luna -> nemotron-3.5-super@together -> claude-opus-5.5 -> retry claude-opus-5.5"
+        },
+        "deferred": {
+          "task_type": "contract_extraction",
+          "steps": [
+            [
+              "gpt-6-luna",
+              1.0
+            ],
+            [
+              "nemotron-3.5-super@together",
+              1.0
+            ],
+            [
+              "claude-opus-5.5",
+              1.0
+            ],
+            [
+              "claude-opus-5.5",
+              0.6
+            ]
+          ],
+          "mode": "realtime",
+          "expected_cost": 0.002962483934,
+          "p_success": 0.97698572342,
+          "p_silent": 0.02266128165799999,
+          "p_human": 0.00035299492200000036,
+          "p95_ms": 19897.295066462913,
+          "expected_energy_j": 959.408758,
+          "failure_cost": 0.2060695044539999,
+          "feasible": true,
+          "reason": "ok",
+          "cost_per_success": 0.0030322694211227966,
+          "expected_total": 0.2090319883879999,
+          "label": "gpt-6-luna -> nemotron-3.5-super@together -> claude-opus-5.5 -> retry claude-opus-5.5"
+        }
+      },
+      "code_fix": {
+        "realtime": {
+          "task_type": "code_fix",
+          "steps": [
+            [
+              "nemotron-3.5-super@together",
+              1.0
+            ],
+            [
+              "gemini-3.8-flash",
+              1.0
+            ],
+            [
+              "gpt-6.1-terra",
+              1.0
+            ],
+            [
+              "gpt-6.1-terra",
+              0.6
+            ]
+          ],
+          "mode": "realtime",
+          "expected_cost": 0.01916355634375,
+          "p_success": 0.9491201987500001,
+          "p_silent": 0.03174704943750002,
+          "p_human": 0.019132751812500005,
+          "p95_ms": 117170.34517005889,
+          "expected_energy_j": 4253.7120562499995,
+          "failure_cost": 2.6701330387500013,
+          "feasible": true,
+          "reason": "ok",
+          "cost_per_success": 0.020190863463856925,
+          "expected_total": 2.6892965950937513,
+          "label": "nemotron-3.5-super@together -> gemini-3.8-flash -> gpt-6.1-terra -> retry gpt-6.1-terra"
+        }
+      },
+      "research_summary": {
+        "realtime": {
+          "task_type": "research_summary",
+          "steps": [
+            [
+              "gemini-3.8-flash",
+              1.0
+            ],
+            [
+              "gpt-6.1-terra",
+              1.0
+            ],
+            [
+              "gemini-4-carbon",
+              1.0
+            ],
+            [
+              "gemini-4-carbon",
+              0.6
+            ]
+          ],
+          "mode": "realtime",
+          "expected_cost": 0.023997381726562503,
+          "p_success": 0.97003642109375,
+          "p_silent": 0.029881265820312496,
+          "p_human": 8.231308593750005e-05,
+          "p95_ms": 51762.04302823476,
+          "expected_energy_j": 5308.983749999999,
+          "failure_cost": 0.5388505417968749,
+          "feasible": true,
+          "reason": "ok",
+          "cost_per_success": 0.02473863991571019,
+          "expected_total": 0.5628479235234374,
+          "label": "gemini-3.8-flash -> gpt-6.1-terra -> gemini-4-carbon -> retry gemini-4-carbon"
+        },
+        "deferred": {
+          "task_type": "research_summary",
+          "steps": [
+            [
+              "gemini-3.8-flash",
+              1.0
+            ],
+            [
+              "gemini-4-carbon",
+              1.0
+            ],
+            [
+              "gpt-6.2-astra",
+              1.0
+            ],
+            [
+              "gpt-6.2-astra",
+              0.6
+            ]
+          ],
+          "mode": "deferred",
+          "expected_cost": 0.015528787148437502,
+          "p_success": 0.97138019140625,
+          "p_silent": 0.0285823935546875,
+          "p_human": 3.741503906250006e-05,
+          "p95_ms": 77585.81670918479,
+          "expected_energy_j": 6171.35625,
+          "failure_cost": 0.5149320644531249,
+          "feasible": true,
+          "reason": "ok",
+          "cost_per_success": 0.015986312347955903,
+          "expected_total": 0.5304608516015624,
+          "label": "gemini-3.8-flash -> gemini-4-carbon -> gpt-6.2-astra -> retry gpt-6.2-astra [deferred]"
+        }
+      }
+    }
+  },
+  "policies": [
+    {
+      "name": "always_frontier",
+      "description": "Baseline: every task goes to a frontier model (whichever frontier model is cheapest per completed task for that task type), one retry."
+    },
+    {
+      "name": "always_cheapest",
+      "description": "Every task goes to the cheapest model per task, up to two retries."
+    },
+    {
+      "name": "static_cascade",
+      "description": "Fixed ladder for every task: cheapest small -> cheapest mid -> best frontier, verify between rungs."
+    },
+    {
+      "name": "outcome_aware",
+      "description": "Optimizer: searches every ladder of up to 3 models (+ optional retry) and picks the lowest expected cost per completed task, counting the human cost of failures, that meets the latency SLA, accuracy SLA and energy budget."
+    },
+    {
+      "name": "outcome_aware+scheduler",
+      "description": "Outcome-aware router plus a scheduler that moves deferrable jobs to batch APIs (50% list discount) or idle owned GPU capacity off-peak, as long as the job's deadline allows."
+    }
+  ],
+  "catalog": [
+    {
+      "id": "gpt-6.2-astra",
+      "provider": "openai",
+      "tier": "frontier",
+      "input_per_mtok": 8.0,
+      "output_per_mtok": 40.0,
+      "batch_discount": 0.5,
+      "offpeak_discount": 0.0,
+      "realtime_available": true,
+      "price_status": "sourced",
+      "price_source": "https://platform.openai.com/docs/pricing",
+      "price_checked": "2026-12-06",
+      "price_note": "Standard short-context list price; Batch is 50% off (same page).",
+      "ttft_ms": 1800,
+      "tokens_per_sec": 55,
+      "latency_sigma": 0.35,
+      "energy_j_per_out_token": 4.0,
+      "api_model": "gpt-6.2-astra"
+    },
+    {
+      "id": "claude-opus-5.5",
+      "provider": "anthropic",
+      "tier": "frontier",
+      "input_per_mtok": 4.0,
+      "output_per_mtok": 20.0,
+      "batch_discount": 0.5,
+      "offpeak_discount": 0.0,
+      "realtime_available": true,
+      "price_status": "sourced",
+      "price_source": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+      "price_checked": "2026-12-06",
+      "price_note": "Base input/output list price; Batch API 50% off (same page).",
+      "ttft_ms": 1800,
+      "tokens_per_sec": 55,
+      "latency_sigma": 0.35,
+      "energy_j_per_out_token": 4.0,
+      "api_model": "claude-opus-5.5"
+    },
+    {
+      "id": "gemini-4-carbon",
+      "provider": "google",
+      "tier": "frontier",
+      "input_per_mtok": 4.0,
+      "output_per_mtok": 20.0,
+      "batch_discount": 0.5,
+      "offpeak_discount": 0.0,
+      "realtime_available": true,
+      "price_status": "sourced",
+      "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "price_checked": "2026-12-06",
+      "price_note": "Paid tier list price; Batch API 50% cost reduction (same page).",
+      "ttft_ms": 1800,
+      "tokens_per_sec": 55,
+      "latency_sigma": 0.35,
+      "energy_j_per_out_token": 4.0,
+      "api_model": "gemini-4-carbon"
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "provider": "openai",
+      "tier": "mid",
+      "input_per_mtok": 1.0,
+      "output_per_mtok": 5.0,
+      "batch_discount": 0.5,
+      "offpeak_discount": 0.0,
+      "realtime_available": true,
+      "price_status": "sourced",
+      "price_source": "https://platform.openai.com/docs/pricing",
+      "price_checked": "2026-12-06",
+      "price_note": "Standard short-context list price.",
+      "ttft_ms": 800,
+      "tokens_per_sec": 100,
+      "latency_sigma": 0.3,
+      "energy_j_per_out_token": 1.2,
+      "api_model": "gpt-6.1-terra"
+    },
+    {
+      "id": "claude-sonnet-5.5",
+      "provider": "anthropic",
+      "tier": "mid",
+      "input_per_mtok": 2.0,
+      "output_per_mtok": 10.0,
+      "batch_discount": 0.5,
+      "offpeak_discount": 0.0,
+      "realtime_available": true,
+      "price_status": "sourced",
+      "price_source": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+      "price_checked": "2026-12-06",
+      "price_note": "Base input/output list price.",
+      "ttft_ms": 800,
+      "tokens_per_sec": 100,
+      "latency_sigma": 0.3,
+      "energy_j_per_out_token": 1.2,
+      "api_model": "claude-sonnet-5.5"
+    },
+    {
+      "id": "gemini-3.8-flash",
+      "provider": "google",
+      "tier": "mid",
+      "input_per_mtok": 0.75,
+      "output_per_mtok": 3.75,
+      "batch_discount": 0.5,
+      "offpeak_discount": 0.0,
+      "realtime_available": true,
+      "price_status": "sourced",
+      "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "price_checked": "2026-12-06",
+      "price_note": "Price through 2026-12-31; page lists $1.50 in / $7.50 out starting 2027-01-01.",
+      "ttft_ms": 800,
+      "tokens_per_sec": 100,
+      "latency_sigma": 0.3,
+      "energy_j_per_out_token": 1.2,
+      "api_model": "gemini-3.8-flash"
+    },
+    {
+      "id": "gpt-6-luna",
+      "provider": "openai",
+      "tier": "small",
+      "input_per_mtok": 0.1,
+      "output_per_mtok": 0.5,
+      "batch_discount": 0.5,
+      "offpeak_discount": 0.0,
+      "realtime_available": true,
+      "price_status": "sourced",
+      "price_source": "https://platform.openai.com/docs/pricing",
+      "price_checked": "2026-12-06",
+      "price_note": "Standard short-context list price.",
+      "ttft_ms": 400,
+      "tokens_per_sec": 160,
+      "latency_sigma": 0.3,
+      "energy_j_per_out_token": 0.35,
+      "api_model": "gpt-6-luna"
+    },
+    {
+      "id": "claude-haiku-5.5",
+      "provider": "anthropic",
+      "tier": "small",
+      "input_per_mtok": 0.1,
+      "output_per_mtok": 0.5,
+      "batch_discount": 0.5,
+      "offpeak_discount": 0.0,
+      "realtime_available": true,
+      "price_status": "sourced",
+      "price_source": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+      "price_checked": "2026-12-06",
+      "price_note": "Price for prompts up to 100k tokens ($0.50/$2.50 above 100k).",
+      "ttft_ms": 400,
+      "tokens_per_sec": 160,
+      "latency_sigma": 0.3,
+      "energy_j_per_out_token": 0.35,
+      "api_model": "claude-haiku-5.5"
+    },
+    {
+      "id": "gpt-oss-120b@together",
+      "provider": "together",
+      "tier": "open_hosted",
+      "input_per_mtok": 0.15,
+      "output_per_mtok": 0.6,
+      "batch_discount": 0.0,
+      "offpeak_discount": 0.0,
+      "realtime_available": true,
+      "price_status": "sourced",
+      "price_source": "https://www.together.ai/pricing",
+      "price_checked": "2026-12-06",
+      "price_note": "Serverless list price. Batch discount not verified, so not applied.",
+      "ttft_ms": 500,
+      "tokens_per_sec": 140,
+      "latency_sigma": 0.35,
+      "energy_j_per_out_token": 0.3,
+      "api_model": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "nemotron-3.5-super@together",
+      "provider": "together",
+      "tier": "open_hosted",
+      "input_per_mtok": 0.15,
+      "output_per_mtok": 0.5,
+      "batch_discount": 0.0,
+      "offpeak_discount": 0.0,
+      "realtime_available": true,
+      "price_status": "sourced",
+      "price_source": "https://www.together.ai/pricing",
+      "price_checked": "2026-12-06",
+      "price_note": "NVIDIA Nemotron 3.5 Super VL serverless list price. Batch discount not verified, so not applied.",
+      "ttft_ms": 500,
+      "tokens_per_sec": 140,
+      "latency_sigma": 0.35,
+      "energy_j_per_out_token": 0.3,
+      "api_model": "nvidia/nemotron-3.5-super-vl"
+    },
+    {
+      "id": "qwen3.5-9b@together",
+      "provider": "together",
+      "tier": "open_small",
+      "input_per_mtok": 0.17,
+      "output_per_mtok": 0.25,
+      "batch_discount": 0.0,
+      "offpeak_discount": 0.0,
+      "realtime_available": true,
+      "price_status": "sourced",
+      "price_source": "https://www.together.ai/pricing",
+      "price_checked": "2026-12-06",
+      "price_note": "Serverless list price.",
+      "ttft_ms": 300,
+      "tokens_per_sec": 220,
+      "latency_sigma": 0.3,
+      "energy_j_per_out_token": 0.15,
+      "api_model": "qwen/qwen3.5-9b"
+    },
+    {
+      "id": "nemotron-self-hosted@owned-gpu",
+      "provider": "self_hosted",
+      "tier": "open_self",
+      "input_per_mtok": 0.06,
+      "output_per_mtok": 0.24,
+      "batch_discount": 0.0,
+      "offpeak_discount": 0.7,
+      "realtime_available": false,
+      "price_status": "estimate",
+      "price_source": null,
+      "price_checked": null,
+      "price_note": "ESTIMATE: amortized owned-GPU cost (assumed GPU-hour rate and utilization), not a list price. Owned GPUs are assumed reserved for an in-house latency-critical workload during the day, so this model is only offered to the scheduler for deferred jobs off-peak; the off-peak discount assumes idle capacity whose fixed cost is already sunk.",
+      "ttft_ms": 300,
+      "tokens_per_sec": 180,
+      "latency_sigma": 0.25,
+      "energy_j_per_out_token": 0.25,
+      "api_model": "nemotron-self-hosted"
+    }
+  ],
+  "task_types": [
+    {
+      "id": "ticket_triage",
+      "name": "Support ticket triage",
+      "success_check": "Label must be one of the allowed queues and match the gold label (spot-audited)",
+      "mix": 0.5,
+      "mean_in": 1200,
+      "mean_out": 150,
+      "tier_success": {
+        "frontier": 0.97,
+        "mid": 0.955,
+        "small": 0.91,
+        "open_hosted": 0.92,
+        "open_small": 0.86,
+        "open_self": 0.92
+      },
+      "verifier_recall": 0.7,
+      "verifier_cost_usd": 2e-05,
+      "sla_p95_ms": 6000,
+      "min_success": 0.93,
+      "energy_budget_j": 1000,
+      "human_fallback_usd": 1.5,
+      "deferrable_share": 0.0,
+      "deadline_h": 0.0,
+      "model_adjust": {
+        "gpt-6.2-astra": 0.01
+      }
+    },
+    {
+      "id": "contract_extraction",
+      "name": "Contract clause extraction",
+      "success_check": "Output must be valid JSON with all required clause fields; values cross-checked against source spans",
+      "mix": 0.2,
+      "mean_in": 9000,
+      "mean_out": 800,
+      "tier_success": {
+        "frontier": 0.955,
+        "mid": 0.925,
+        "small": 0.8,
+        "open_hosted": 0.86,
+        "open_small": 0.7,
+        "open_self": 0.86
+      },
+      "verifier_recall": 0.9,
+      "verifier_cost_usd": 0.0001,
+      "sla_p95_ms": 20000,
+      "min_success": 0.92,
+      "energy_budget_j": 8000,
+      "human_fallback_usd": 6.0,
+      "deferrable_share": 0.4,
+      "deadline_h": 12,
+      "model_adjust": {
+        "gpt-6.2-astra": 0.01
+      }
+    },
+    {
+      "id": "code_fix",
+      "name": "Code fix (agentic patch)",
+      "success_check": "Patch must apply cleanly and the repo's unit tests must pass in a sandbox",
+      "mix": 0.1,
+      "mean_in": 14000,
+      "mean_out": 2500,
+      "tier_success": {
+        "frontier": 0.84,
+        "mid": 0.7,
+        "small": 0.4,
+        "open_hosted": 0.55,
+        "open_small": 0.25,
+        "open_self": 0.55
+      },
+      "verifier_recall": 0.95,
+      "verifier_cost_usd": 0.002,
+      "sla_p95_ms": 120000,
+      "min_success": 0.85,
+      "energy_budget_j": 40000,
+      "human_fallback_usd": 40.0,
+      "deferrable_share": 0.0,
+      "deadline_h": 0.0,
+      "model_adjust": {
+        "gpt-6.2-astra": 0.01,
+        "claude-opus-5.5": 0.02
+      }
+    },
+    {
+      "id": "research_summary",
+      "name": "Research summary",
+      "success_check": "Every claim must cite a source passage; citation checker + rubric judge",
+      "mix": 0.2,
+      "mean_in": 20000,
+      "mean_out": 1500,
+      "tier_success": {
+        "frontier": 0.94,
+        "mid": 0.89,
+        "small": 0.68,
+        "open_hosted": 0.78,
+        "open_small": 0.55,
+        "open_self": 0.78
+      },
+      "verifier_recall": 0.75,
+      "verifier_cost_usd": 0.0003,
+      "sla_p95_ms": 60000,
+      "min_success": 0.9,
+      "energy_budget_j": 15000,
+      "human_fallback_usd": 12.0,
+      "deferrable_share": 0.6,
+      "deadline_h": 24,
+      "model_adjust": {
+        "gpt-6.2-astra": 0.01,
+        "gemini-4-carbon": 0.01
+      }
+    }
+  ]
+}

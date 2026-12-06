@@ -1,0 +1,2 @@
+Routing plan: gemini-3.8-flash -> claude-opus-5.5 -> gpt-6.2-astra -> retry gpt-6.2-astra
+  attempt 1: gemini-3.8-flash via simulated: 1200+150 tok, $0.00146, 3051 ms, check PASS

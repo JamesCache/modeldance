@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Inference Economics: cost per completed task</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#0b0f14;--panel:#121821;--line:#223041;--txt:#e6edf3;--mut:#8b9bb0;--acc:#76b900;--warn:#f0b429;--bad:#ff6b6b;--blue:#4ea1ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:22px 28px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+h1{margin:0;font-size:22px;letter-spacing:.2px}h1 span{color:var(--acc)}h2{font-size:15px;margin:0 0 10px;color:#cfd8e3}
+.sub{color:var(--mut);margin-top:4px}.wrap{padding:18px 28px 40px;max-width:1500px;margin:auto}
+.banner{background:#1d1a0e;border:1px solid #5a4a12;color:#f3d98b;padding:9px 14px;border-radius:8px;margin-bottom:16px;font-size:13px}
+.grid{display:grid;gap:14px}.k6{grid-template-columns:repeat(6,1fr)}.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:1.2fr 1fr}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi .v{font-size:24px;font-weight:650;margin-top:4px}.kpi .l{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.5px}.kpi .d{font-size:12px;margin-top:2px}
+.good{color:var(--acc)}.bad{color:var(--bad)}.mut{color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mut);font-weight:600;position:sticky;top:0;background:var(--panel)}td:first-child,th:first-child{text-align:left}
+td.l,th.l{text-align:left;white-space:normal}tr.hl td{background:#16220f}
+.badge{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;font-weight:600}.src{background:#15301a;color:#8fe39b}.est{background:#3a2a10;color:#f3c26b}
+.ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}input,select,button{background:#0e141c;color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:6px 9px;font:inherit}
+button{background:var(--acc);color:#0b0f14;font-weight:650;border:0;cursor:pointer}button.sec{background:#1c2633;color:var(--txt)}
+.scroll{max-height:420px;overflow:auto}svg text{fill:var(--mut);font-size:11px}.legend span{display:inline-flex;align-items:center;gap:5px;margin-right:12px;color:var(--mut);font-size:12px}
+.legend i{width:10px;height:10px;border-radius:2px;display:inline-block}.note{color:var(--mut);font-size:12px;margin-top:8px}
+section{margin-top:14px}a{color:var(--blue)}
+</style></head><body>
+<header><div><h1>Inference Economics <span>/ cost per completed task</span></h1>
+<div class="sub">Measure, route and schedule agent inference across models, clouds and silicon by business outcome, not by token.</div></div>
+<div class="ctrl"><label class="mut">tasks/day <input id="n" type="number" value="12000" style="width:90px"></label>
+<label class="mut">seed <input id="seed" type="number" value="42" style="width:70px"></label><button onclick="rerun()">Re-run simulation</button></div></header>
+<div class="wrap">
+<div class="banner" id="banner">Loading...</div>
+<div class="grid k6" id="kpis"></div>
+<section class="grid c2">
+ <div class="card"><h2>Inference cost per completed task (AI only)</h2><div id="ch1"></div><div class="note">Inference + verification spend divided by tasks that actually succeeded (ground truth, so silent failures don't count).</div></div>
+ <div class="card"><h2>Fully loaded cost per task (incl. human fallback + rework)</h2><div id="ch2"></div><div class="note">Adds the assumed cost of a human finishing failed tasks and reworking silent failures. This is the number the router optimizes.</div></div>
+</section>
+<section class="card"><h2>Policy comparison</h2><div id="tbl"></div></section>
+<section class="grid c3">
+ <div class="card"><h2>Cost per completed task by task type (AI only)</h2><div id="bytype"></div></div>
+ <div class="card"><h2>Model mix: <select id="mixpol" onchange="drawMix()"></select></h2><div id="mix"></div></div>
+</section>
+<section class="grid c2">
+ <div class="card"><h2>Router decisions (ladder = try, verify, escalate)</h2><div class="scroll" id="plans"></div></div>
+ <div class="card"><h2>Hourly token load: router vs. router + scheduler</h2><div id="hourly"></div><div class="legend" id="hleg"></div><div class="note">The scheduler moves deferrable work (research summaries with a 24h deadline) to batch APIs at 50% list price, overnight.</div></div>
+</section>
+<section class="card"><h2>Model catalog</h2><div class="scroll" id="catalog"></div></section>
+<section class="card"><h2>Request ledger <span class="mut" id="ltotal"></span></h2>
+ <div class="ctrl" style="margin-bottom:8px"><select id="lpol" onchange="loadLedger(0)"></select><select id="ltype" onchange="loadLedger(0)"></select>
+ <button class="sec" onclick="loadLedger(LOFF-50)">&larr; prev</button><button class="sec" onclick="loadLedger(LOFF+50)">next &rarr;</button></div>
+ <div class="scroll" id="ledger"></div></section>
+</div>
+<script>
+let S=null,LOFF=0;
+const COLORS={"always_frontier":"#ff6b6b","always_cheapest":"#f0b429","static_cascade":"#4ea1ff","outcome_aware":"#9be15d","outcome_aware+scheduler":"#76b900"};
+const $=id=>document.getElementById(id);
+const usd=(v,d=4)=>v==null?'n/a':'$'+Number(v).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=(v,d=1)=>v==null?'n/a':(v*100).toFixed(d)+'%';
+const sec=v=>(v/1000).toFixed(1)+'s';
+function bars(el,items,fmt){const W=640,bh=30,pad=170,H=items.length*bh+10,max=Math.max(...items.map(i=>i.v||0))||1;
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="100%">`;items.forEach((it,i)=>{const w=(W-pad-90)*(it.v||0)/max,y=i*bh+5;
+ s+=`<text x="0" y="${y+18}">${it.k}</text><rect x="${pad}" y="${y+4}" width="${Math.max(w,1)}" height="${bh-10}" rx="3" fill="${it.c||'#4ea1ff'}"/>`+
+ `<text x="${pad+w+6}" y="${y+18}" style="fill:#e6edf3">${fmt(it.v)}</text>`});el.innerHTML=s+'</svg>'}
+function kpi(l,v,d,cls){return `<div class="card kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d ${cls||'mut'}">${d||''}</div></div>`}
+async function load(){S=await (await fetch('/api/summary')).json();render()}
+function render(){const s=S.summary,P=s.policies,b=P[s.baseline],o=P['outcome_aware+scheduler'],names=Object.keys(P);
+ $('banner').innerHTML=`<b>SIMULATED</b> run: ${S.meta.n_tasks.toLocaleString()} agent tasks/day (seed ${S.meta.seed}). ${S.meta.note} Baseline = <b>${s.baseline}</b>.`;
+ $('kpis').innerHTML=kpi('Cost / completed task (router+sched)',usd(o.cost_per_completed_task),`vs ${usd(b.cost_per_completed_task)} always-frontier (${pct(-o.savings_vs_baseline_pct)})`,'good')+
+ kpi('Inference spend / day',usd(o.inference_cost_usd,0),`vs ${usd(b.inference_cost_usd,0)}: saves ${usd(o.daily_savings_usd*365,0)}/yr`,'good')+
+ kpi('Fully loaded cost / task',usd(o.fully_loaded_cost_per_task,3),`vs ${usd(b.fully_loaded_cost_per_task,3)} (${pct(-o.fully_loaded_savings_pct)})`,o.fully_loaded_savings_pct>0?'good':'bad')+
+ kpi('Task success rate',pct(o.success_rate),`vs ${pct(b.success_rate)} always-frontier`)+
+ kpi('Latency SLA met',pct(o.sla_attainment),`vs ${pct(b.sla_attainment)}; p95 ${sec(o.p95_latency_ms)} vs ${sec(b.p95_latency_ms)}`,'good')+
+ kpi('Energy / day (estimate)',o.energy_kwh.toFixed(1)+' kWh',`vs ${b.energy_kwh.toFixed(1)} kWh (${pct(-o.energy_savings_pct,0)})`,'good');
+ bars($('ch1'),names.map(k=>({k,v:P[k].cost_per_completed_task,c:COLORS[k]})),v=>usd(v));
+ bars($('ch2'),names.map(k=>({k,v:P[k].fully_loaded_cost_per_task,c:COLORS[k]})),v=>usd(v,3));
+ let t='<table><tr><th>policy</th><th>$/completed (AI)</th><th>vs baseline</th><th>fully loaded $/task</th><th>vs baseline</th><th>success</th><th>silent fail</th><th>human fallback</th><th>req/task</th><th>inference $/day</th><th>p50</th><th>p95</th><th>SLA met</th><th>kWh/day (est.)</th></tr>';
+ names.forEach(k=>{const m=P[k];t+=`<tr class="${k==='outcome_aware+scheduler'?'hl':''}"><td><b style="color:${COLORS[k]}">${k}</b></td><td>${usd(m.cost_per_completed_task)}</td><td>${pct(-m.savings_vs_baseline_pct)}</td><td>${usd(m.fully_loaded_cost_per_task,3)}</td><td class="${m.fully_loaded_savings_pct>0?'good':m.fully_loaded_savings_pct<0?'bad':''}">${pct(-m.fully_loaded_savings_pct)}</td><td>${pct(m.success_rate)}</td><td>${m.silent_failures}</td><td>${m.human_fallbacks}</td><td>${m.requests_per_task.toFixed(2)}</td><td>${usd(m.inference_cost_usd,2)}</td><td>${sec(m.p50_latency_ms)}</td><td>${sec(m.p95_latency_ms)}</td><td>${pct(m.sla_attainment)}</td><td>${m.energy_kwh.toFixed(2)}</td></tr>`});
+ $('tbl').innerHTML=t+'</table><div class="note">'+S.policies.map(p=>`<b>${p.name}</b>: ${p.description}`).join('<br>')+'</div>';
+ let bt='<table><tr><th>task type</th>'+names.map(k=>`<th style="color:${COLORS[k]}">${k}</th>`).join('')+'</tr>';
+ for(const [tt,row] of Object.entries(s.by_task_type)){bt+=`<tr><td>${tt}</td>`+names.map(k=>`<td>${usd(row[k].cost_per_completed_task)}<br><span class="mut">${pct(row[k].success_rate)} ok</span></td>`).join('')+'</tr>'}
+ $('bytype').innerHTML=bt+'</table>';
+ $('mixpol').innerHTML=names.map(k=>`<option ${k==='outcome_aware+scheduler'?'selected':''}>${k}</option>`).join('');drawMix();
+ let pl='<table><tr><th>task</th><th class="l">policy: ladder</th><th>P(success)</th><th>E[$/task] loaded</th><th>status</th></tr>';
+ for(const tt of Object.keys(S.plans[names[0]])){names.forEach(k=>{for(const [mode,p] of Object.entries(S.plans[k][tt])){pl+=`<tr><td>${tt}</td><td class="l"><b style="color:${COLORS[k]}">${k}</b>${mode==='deferred'?' <span class="badge est">if deferrable</span>':''}<br><span class="mut">${p.label}</span></td><td>${p.p_success.toFixed(3)}</td><td>${usd(p.expected_total,4)}</td><td class="${p.feasible?'good':'bad'}">${p.reason}</td></tr>`}})}
+ $('plans').innerHTML=pl+'</table>';
+ line();catalog();
+ $('lpol').innerHTML='<option value="">all policies</option>'+names.map(k=>`<option>${k}</option>`).join('');
+ $('ltype').innerHTML='<option value="">all task types</option>'+Object.keys(s.by_task_type).map(k=>`<option>${k}</option>`).join('');loadLedger(0)}
+function drawMix(){const k=$('mixpol').value,mm=S.summary.model_mix[k],tot=Object.values(mm).reduce((a,b)=>a+b.cost_usd,0),totr=Object.values(mm).reduce((a,b)=>a+b.requests,0);
+ const it=Object.entries(mm).sort((a,b)=>b[1].requests-a[1].requests);
+ $('mix').innerHTML='<table><tr><th>model</th><th>requests</th><th>share</th><th>cost $/day</th><th>cost share</th></tr>'+it.map(([m,v])=>`<tr><td>${m}</td><td>${v.requests.toLocaleString()}</td><td>${pct(v.requests/totr)}</td><td>${usd(v.cost_usd,2)}</td><td>${pct(v.cost_usd/tot)}</td></tr>`).join('')+'</table>'}
+function line(){const H=S.summary.hourly_tokens,ks=['outcome_aware','outcome_aware+scheduler'],W=640,Hh=200,pl=50,pb=22,max=Math.max(...ks.flatMap(k=>H[k]));
+ let s=`<svg viewBox="0 0 ${W} ${Hh}" width="100%">`;for(let g=0;g<=4;g++){const y=Hh-pb-(Hh-pb-10)*g/4;s+=`<line x1="${pl}" x2="${W}" y1="${y}" y2="${y}" stroke="#223041"/><text x="0" y="${y+4}">${(max*g/4/1e6).toFixed(0)}M</text>`}
+ ks.forEach(k=>{const pts=H[k].map((v,h)=>`${pl+h*(W-pl-10)/23},${Hh-pb-(Hh-pb-10)*v/max}`).join(' ');s+=`<polyline fill="none" stroke="${COLORS[k]}" stroke-width="2.5" points="${pts}"/>`});
+ for(let h=0;h<24;h+=3)s+=`<text x="${pl+h*(W-pl-10)/23-6}" y="${Hh-4}">${h}:00</text>`;$('hourly').innerHTML=s+'</svg>';
+ $('hleg').innerHTML=ks.map(k=>`<span><i style="background:${COLORS[k]}"></i>${k}</span>`).join('')}
+function catalog(){let t='<table><tr><th>model</th><th>provider</th><th>tier</th><th>$ in / 1M</th><th>$ out / 1M</th><th>batch/off-peak</th><th>price</th><th class="l">source / note</th><th>p50 TTFT*</th><th>tok/s*</th><th>J/out tok*</th></tr>';
+ S.catalog.forEach(m=>{t+=`<tr><td>${m.id}</td><td>${m.provider}</td><td>${m.tier}</td><td>${m.input_per_mtok.toFixed(2)}</td><td>${m.output_per_mtok.toFixed(2)}</td><td>${m.batch_discount?pct(m.batch_discount,0)+' batch':m.offpeak_discount?pct(m.offpeak_discount,0)+' off-peak':'n/a'}</td><td>${m.price_status==='sourced'?'<span class="badge src">sourced '+m.price_checked+'</span>':'<span class="badge est">estimate</span>'}</td><td class="l">${m.price_source?`<a href="${m.price_source}">${new URL(m.price_source).hostname}</a> `:''}<span class="mut">${m.price_note}</span></td><td>${m.ttft_ms}ms</td><td>${m.tokens_per_sec}</td><td>${m.energy_j_per_out_token}</td></tr>`});
+ $('catalog').innerHTML=t+'</table><div class="note">* Latency and energy are estimates for every model (no provider publishes per-token energy). Task success probabilities, verifier recall and human-fallback costs are simulated assumptions.</div>'}
+async function loadLedger(off){LOFF=Math.max(0,off);const q=new URLSearchParams({offset:LOFF,limit:50});if($('lpol').value)q.set('policy',$('lpol').value);if($('ltype').value)q.set('task_type',$('ltype').value);
+ const d=await (await fetch('/api/ledger?'+q)).json();$('ltotal').textContent=`(${d.total.toLocaleString()} metered requests, showing ${LOFF+1}-${Math.min(LOFF+50,d.total)})`;
+ $('ledger').innerHTML='<table><tr><th>req</th><th>task</th><th>type</th><th>policy</th><th>try</th><th>model</th><th>mode</th><th>in tok</th><th>out tok</th><th>cost</th><th>latency</th><th>energy J</th><th>check</th><th>truth</th><th>hour</th></tr>'+
+ d.rows.map(r=>`<tr><td>${r.request_id}</td><td>${r.task_id}</td><td>${r.task_type}</td><td>${r.policy}</td><td>${r.attempt}</td><td>${r.model}</td><td>${r.mode}</td><td>${r.input_tokens}</td><td>${r.output_tokens}</td><td>${usd(r.cost_usd,5)}</td><td>${Math.round(r.latency_ms)}ms</td><td>${Math.round(r.energy_j)}</td><td class="${r.check_passed?'good':'bad'}">${r.check_passed?'pass':'fail'}</td><td class="${r.true_success?'good':'bad'}">${r.true_success?'ok':'wrong'}</td><td>${r.exec_hour}</td></tr>`).join('')+'</table>'}
+async function rerun(){$('banner').textContent='Re-running simulation...';await fetch(`/api/simulate?tasks=${$('n').value}&seed=${$('seed').value}`,{method:'POST'});load()}
+load();
+</script></body></html>
