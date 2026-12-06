@@ -1,9 +1,16 @@
-# ModelDance: cost per completed task, not cost per token (v0 prototype)
+# ModelDance
 
-> Startup request #13 from *My 2027 Requests for Startups*: **"Inference Economics as Infrastructure."**
-> When enterprises run thousands of always-on agents, the metric that matters is no longer cost per token,
-> it's **cost per successfully completed task**. This is an independent layer that measures, routes,
-> schedules and optimizes inference across models, clouds and silicon against the business outcome.
+> Seamless AI model interchange at the click of a button.
+> Cost per completed task, not cost per token.
+
+ModelDance is a control plane for routing, evaluating, and governing models across providers and private
+deployments through a single API, so teams can change models without vendor lock-in. This v0 is the
+outcome-aware routing and metering core: it measures, routes and schedules inference against **cost per
+successfully completed task**, and includes a dashboard for routing policies and cost analytics.
+Evaluation and governance come next.
+
+This prototype also answers startup request #13 from *My 2027 Requests for Startups*:
+**"Inference Economics as Infrastructure."**
 
 **Everything in the results below is a SIMULATION.** Token list prices come from provider pricing pages
 (checked 2026-12-06, links in `data/catalog.json`) except where marked *estimate*. Latency, energy, task

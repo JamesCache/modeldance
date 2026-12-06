@@ -21,7 +21,7 @@ def _clean(o):
 
 
 def create_app(n_tasks: int = 12000, seed: int = 42) -> FastAPI:
-    app = FastAPI(title="Inference Economics")
+    app = FastAPI(title="ModelDance")
     state: dict = {}
 
     def load(n, s):
